@@ -96,6 +96,7 @@ jobs:
         run: |
           # Exit 1 with FAILED_PATCH=<subject> is a conflict; exit 1 without it, another reason (stderr says which).
           # On a conflict the tool also writes conflict.md: where it conflicts, what upstream changed, what the patch changes.
+          git revert --no-edit 4b5ce99be3
           status=0
           uv run tools/atlas_sync.py rebase "$TAG" --report "$RUNNER_TEMP/conflict.md" > "$RUNNER_TEMP/rebase.out" 2> "$RUNNER_TEMP/rebase.err" || status=$?
           cat "$RUNNER_TEMP/rebase.out" "$RUNNER_TEMP/rebase.err"
