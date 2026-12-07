@@ -34,7 +34,7 @@ CODE_SPAN_RE = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
 MENTION_RE = re.compile(r"(?<![\w`/])@[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")
 ISSUE_RE = re.compile(r"(?<![\w&/\[])#(\d+)(?!\w)")
 UPSTREAM_REFS = "refs/upstream/tags"
-TAG_RE = re.compile(r"launcher@(\d+)\.(\d+)\.(\d+)")
+TAG_RE = re.compile(r"launcher@(\d+)\.(\d+)\.(\d+)(?:-mirror\.\d+)?")
 WORKFLOWS_DIR = ".github/workflows"
 # actionlint's runner labels for the workflows in the tree, which in Atlas are only Atlas's own.
 ACTIONLINT_CONFIG = ".github/actionlint.yaml"
