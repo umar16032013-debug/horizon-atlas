@@ -6,7 +6,7 @@ version: '3'
 
 vars:
   MANIFEST: launcher/Cargo.toml
-  UPSTREAM_URL: https://github.com/horizon-rust/horizon.git
+  UPSTREAM_URL: https://gitlab.com/horizon-rust/horizon
 
 tasks:
   check:
