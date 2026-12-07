@@ -671,8 +671,12 @@ def _stopped_subject(repo: Path) -> str | None:
     return _git(repo, "log", "-1", "--format=%s", stopped.stdout.strip()).stdout.strip()
 
 
+def _rebase(repo: Path, *args: str) -> subprocess.CompletedProcess:
+    return _git(repo, "-c", "merge.conflictStyle=diff3", "rebase", *args, check=False)
+
+
 def rebase_onto(repo: Path, new_ref: str, report: Path | None = None) -> RebaseResult:
-    """Replay Atlas's commits after its upstream base onto `new_ref` (a tag's ref, or a branch like upstream/main).
+
 
     Conflicts that need no human are resolved on the way; on any other the rebase is aborted and the
     patch it stopped on named. On success `base` is `new_ref`, otherwise the unchanged old base tag.
