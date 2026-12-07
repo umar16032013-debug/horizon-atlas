@@ -38,7 +38,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  UPSTREAM_URL: https://github.com/horizon-rust/horizon.git
+  UPSTREAM_URL: https://gitlab.com/horizon-rust/horizon
   HORIZON_TELEMETRY_URL: "off"
 
 jobs:
@@ -299,7 +299,7 @@ jobs:
           EXPECTED: ${{ needs.build.outputs.expected }}
         run: |
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version must be X.Y.Z, got '$VERSION'"; exit 1; }
-          [[ "$TAG" =~ ^launcher@[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::tag must be launcher@X.Y.Z, got '$TAG'"; exit 1; }
+          [[ "$TAG" =~ ^launcher@[0-9]+\.[0-9]+\.[0-9]+(-mirror\.[0-9]+)?$ ]] || { echo "::error::tag must be launcher@X.Y.Z, got '$TAG'"; exit 1; }
           [[ "$EXPECTED" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::expected must be a commit, got '$EXPECTED'"; exit 1; }
       - name: Push main
         env:
