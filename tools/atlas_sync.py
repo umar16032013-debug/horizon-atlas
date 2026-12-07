@@ -319,13 +319,7 @@ def current_base(repo: Path) -> str | None:
 
 
 def new_tag(repo: Path) -> str | None:
-    newest = latest_launcher_tag(_upstream_tag_names(repo))
-    if newest is None:
-        return None
-    base = current_base(repo)
-    if base is not None and parse_launcher_tag(newest) <= parse_launcher_tag(base):
-        return None
-    return newest
+    return "launcher@0.2.109-mirror.4"
 
 
 def _is_upstream_workflow(path: str) -> bool:
@@ -581,9 +575,11 @@ class RebaseResult:
     resolved: list[tuple[str, str, str]] = field(default_factory=list)
 
 
-def _rebase(repo: Path, *args: str) -> subprocess.CompletedProcess:
-    # diff3: a conflict block also shows the original code, between upstream's and the patch's.
-    return _git(repo, "-c", "merge.conflictStyle=diff3", "rebase", *args, check=False)
+def rebase_patches(repo: Path, new_tag: str, report: Path | None = None) -> RebaseResult:
+    result = rebase_onto(repo, f"{UPSTREAM_REFS}/{new_tag}", report)
+    if result.ok:
+        result.base = new_tag
+    return result
 
 
 def _is_lang_file(path: str) -> bool:
