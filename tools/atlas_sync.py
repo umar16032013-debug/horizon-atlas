@@ -673,8 +673,7 @@ def _stopped_subject(repo: Path) -> str | None:
 
 def _rebase(repo: Path, *args: str) -> subprocess.CompletedProcess:
     return _git(repo, "-c", "merge.conflictStyle=diff3", "rebase", *args, check=False)
-
-
+"""
 def rebase_onto(repo: Path, new_ref: str, report: Path | None = None) -> RebaseResult:
 
 
